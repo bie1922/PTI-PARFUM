@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Parfum Anak Teknologi Informasi (PTI) — More Than Just a Fragrance. Koleksi parfum mewah bernuansa Dark Emerald & Champagne Gold dengan Arsitektur Informasi terstruktur." />
+  <title>PTI Parfum — More Than Just a Fragrance</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS v3 CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldDeep: '#07110D',
+            emeraldCard: '#10231A',
+            emeraldLight: '#173326',
+            champagne: '#C6A66B',
+            champagneLight: '#DFC592',
+            champagneDark: '#8F7340',
+            softWhite: '#F5F1E8',
+            mutedText: '#A5AEA8',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            luxury: '0 24px 60px -15px rgba(0, 0, 0, 0.85)',
+            goldGlow: '0 10px 35px -8px rgba(198, 166, 107, 0.28)',
+          },
+          backgroundImage: {
+            'gold-shimmer': 'linear-gradient(135deg, #DFC592 0%, #C6A66B 50%, #9E7F47 100%)',
+            'glass-gradient': 'linear-gradient(145deg, rgba(16, 35, 26, 0.75), rgba(7, 17, 13, 0.88))',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style type="text/tailwindcss">
+    @layer components {
+      .btn-pti-primary {
+        @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-champagne text-emeraldDeep font-semibold text-xs sm:text-sm uppercase tracking-[0.16em] shadow-goldGlow hover:bg-champagneLight active:scale-95 transition-all duration-300 cursor-pointer;
+      }
+      .btn-pti-outline {
+        @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full border border-champagne/40 bg-emeraldCard/60 backdrop-blur-md text-softWhite font-medium text-xs sm:text-sm uppercase tracking-[0.16em] hover:border-champagne hover:text-champagne active:scale-95 transition-all duration-300 cursor-pointer;
+      }
+      .pti-card {
+        @apply rounded-3xl bg-glass-gradient backdrop-blur-md border border-white/10 hover:border-champagne/45 transition-all duration-300 hover:shadow-luxury;
+      }
+      .pti-input {
+        @apply w-full bg-emeraldDeep/90 border border-white/15 focus:border-champagne rounded-full px-5 py-3 text-sm text-softWhite placeholder-mutedText focus:outline-none focus:ring-2 focus:ring-champagne/20 transition-all;
+      }
+      .pti-badge {
+        @apply inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emeraldDeep/85 border border-champagne/30 text-[11px] uppercase tracking-[0.2em] text-champagne font-medium;
+      }
+      .pti-section-eyebrow {
+        @apply text-xs uppercase tracking-[0.28em] text-champagne font-medium block;
+      }
+      .pti-section-title {
+        @apply font-serif text-3xl sm:text-4xl md:text-5xl font-semibold text-softWhite mt-2 leading-tight;
+      }
+    }
+  </style>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body class="bg-emeraldDeep text-softWhite font-sans antialiased selection:bg-champagne selection:text-emeraldDeep overflow-x-hidden">
+
+  <!-- Preloader -->
+  <div id="pageLoader" class="fixed inset-0 z-[100] bg-emeraldDeep flex flex-col items-center justify-center transition-opacity duration-500">
+    <div class="w-16 h-16 border border-champagne/30 rounded-full flex items-center justify-center relative">
+      <div class="w-12 h-12 border-t-2 border-champagne rounded-full animate-spin"></div>
+      <span class="font-serif text-champagne font-bold tracking-widest text-sm absolute">PTI</span>
+    </div>
+    <p class="mt-4 text-xs uppercase tracking-[0.35em] text-mutedText">Preparing Essence</p>
+  </div>
+
+  <!-- A. GLOBAL NAVIGATION & WAYFINDING HEADER -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-transparent">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <a href="#beranda" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 rounded-full border border-champagne/60 bg-emeraldCard/80 flex items-center justify-center group-hover:border-champagne transition-colors">
+            <span class="font-serif text-lg font-bold tracking-wider text-champagne">PTI</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-serif text-lg sm:text-xl font-semibold tracking-wider text-softWhite leading-none">PARFUM PTI</span>
+            <span class="text-[10px] uppercase tracking-[0.22em] text-champagne/90 mt-1 hidden sm:block">Anak Teknologi Informasi</span>
+          </div>
+        </a>
+
+        <!-- Global Nav Links with Active ScrollSpy -->
+        <nav aria-label="Global Navigation" class="hidden lg:flex items-center gap-7 text-sm font-medium text-softWhite/85">
+          <a href="#beranda" class="nav-link hover:text-champagne transition-colors py-1">Beranda</a>
+          <a href="#featured" class="nav-link hover:text-champagne transition-colors py-1">Unggulan</a>
+          <a href="#katalog" class="nav-link hover:text-champagne transition-colors py-1">Katalog</a>
+          <a href="#glosarium" class="nav-link hover:text-champagne transition-colors py-1">Glosarium IA</a>
+          <a href="#tentang" class="nav-link hover:text-champagne transition-colors py-1">Tentang</a>
+          <a href="#sitemap-ia" class="nav-link hover:text-champagne transition-colors py-1">Peta Situs</a>
+        </nav>
+
+        <!-- Utility Navigation -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button id="openQuizNavBtn" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-champagne/40 text-xs text-champagne hover:bg-champagne hover:text-emeraldDeep transition-colors">
+            <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+            <span>Scent Finder</span>
+          </button>
+
+          <button id="openCompareBarBtn" type="button" aria-label="Bandingkan Produk" class="hidden items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emeraldCard border border-champagne/50 text-xs text-champagneLight hover:border-champagne transition-colors">
+            <i data-lucide="columns-2" class="w-3.5 h-3.5"></i>
+            <span>Bandingkan (<span id="compareCountBadge">0</span>)</span>
+          </button>
+
+          <button id="navSearchBtn" type="button" aria-label="Cari Parfum" class="p-2.5 rounded-full text-softWhite/85 hover:text-champagne hover:bg-emeraldCard/70 transition-colors">
+            <i data-lucide="search" class="w-5 h-5"></i>
+          </button>
+
+          <button id="cartOpenBtn" type="button" aria-label="Buka Keranjang Belanja" class="relative p-2.5 rounded-full text-softWhite/85 hover:text-champagne hover:bg-emeraldCard/70 transition-colors">
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            <span id="cartBadge" class="absolute top-1 right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-champagne text-emeraldDeep text-[11px] font-bold flex items-center justify-center">0</span>
+          </button>
+
+          <button id="mobileMenuBtn" type="button" aria-label="Buka Menu Navigasi" aria-expanded="false" class="lg:hidden p-2.5 rounded-full text-softWhite/85 hover:text-champagne hover:bg-emeraldCard/70 transition-colors">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wayfinding Reading Progress Bar -->
+    <div class="w-full h-[2px] bg-white/5 overflow-hidden">
+      <div id="scrollProgressBar" class="h-full bg-gradient-to-r from-champagneDark via-champagne to-champagneLight w-0 transition-[width] duration-100"></div>
+    </div>
+
+    <!-- Predictive Quick Search Dropdown Bar -->
+    <div id="navSearchBar" class="hidden border-t border-champagne/15 bg-emeraldDeep/95 backdrop-blur-xl">
+      <div class="max-w-3xl mx-auto px-4 py-3">
+        <div class="flex items-center gap-3">
+          <i data-lucide="search" class="w-4 h-4 text-champagne shrink-0"></i>
+          <input id="quickSearchInput" type="search" placeholder="Cari varian, kategori, atau notes aroma (mis. Oud, Bergamot, Vanilla, Saffron)..." class="w-full bg-transparent text-sm text-softWhite placeholder-mutedText focus:outline-none" />
+          <button id="closeQuickSearch" type="button" aria-label="Tutup Pencarian" class="text-mutedText hover:text-softWhite p-1">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <!-- Instant Search Suggestions -->
+        <div id="quickSearchResults" class="hidden mt-3 pt-3 border-t border-white/10 space-y-1.5 max-h-60 overflow-y-auto"></div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileNav" class="hidden lg:hidden bg-emeraldDeep/98 backdrop-blur-xl border-b border-champagne/20">
+      <nav aria-label="Navigasi Mobile" class="px-6 py-6 flex flex-col gap-3 text-base font-medium">
+        <a href="#beranda" class="mobile-nav-link py-2 border-b border-white/5 hover:text-champagne transition-colors">Beranda</a>
+        <a href="#featured" class="mobile-nav-link py-2 border-b border-white/5 hover:text-champagne transition-colors">Koleksi Unggulan</a>
+        <a href="#katalog" class="mobile-nav-link py-2 border-b border-white/5 hover:text-champagne transition-colors">Katalog Multi-Faset</a>
+        <a href="#glosarium" class="mobile-nav-link py-2 border-b border-white/5 hover:text-champagne transition-colors">Glosarium IA</a>
+        <a href="#tentang" class="mobile-nav-link py-2 border-b border-white/5 hover:text-champagne transition-colors">Tentang Kami</a>
+        <a href="#sitemap-ia" class="mobile-nav-link py-2 border-b border-white/5 hover:text-champagne transition-colors">Peta Situs (Site Map)</a>
+        <button id="openQuizMobileBtn" type="button" class="mt-2 btn-pti-outline w-full justify-center">
+          <i data-lucide="compass" class="w-4 h-4"></i>
+          <span>Mulai Scent Finder Quiz</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- B. HERO SECTION -->
+    <section id="beranda" class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden">
+      <div class="hero-glow pointer-events-none" aria-hidden="true"></div>
+      <div class="absolute inset-0 pointer-events-none opacity-25" aria-hidden="true" style="background-image: radial-gradient(circle at 75% 45%, rgba(198,166,107,0.18), transparent 45%), radial-gradient(circle at 20% 80%, rgba(16,35,26,0.9), transparent 55%);"></div>
+      <div class="hidden lg:block absolute top-28 left-8 w-24 h-24 border-l border-t border-champagne/25 pointer-events-none" aria-hidden="true"></div>
+      <div class="hidden lg:block absolute bottom-12 right-8 w-24 h-24 border-r border-b border-champagne/25 pointer-events-none" aria-hidden="true"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+          
+          <!-- Hero Copy -->
+          <div class="lg:col-span-7 text-center lg:text-left">
+            <div class="hero-stagger inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass-panel border border-champagne/30 mb-6">
+              <span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>
+              <span class="text-xs uppercase tracking-[0.25em] text-champagne font-medium">Extrait de Parfum • Crafted with Precision</span>
+            </div>
+
+            <h1 class="hero-stagger font-serif text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-semibold tracking-tight text-softWhite leading-[1.08]">
+              Parfum Anak <br class="hidden sm:inline" />
+              <span class="text-champagne italic font-normal">Teknologi Informasi</span>
+            </h1>
+
+            <p class="hero-stagger font-serif text-xl sm:text-2xl text-champagneLight/95 tracking-wide mt-4">
+              “More Than Just a Fragrance.”
+            </p>
+
+            <p class="hero-stagger text-mutedText text-sm sm:text-base max-w-xl mx-auto lg:mx-0 mt-5 leading-relaxed">
+              Perpaduan presisi arsitektur aroma modern dan kemewahan botani klasik. Dirancang bagi pemikir, kreator, dan inovator yang meninggalkan jejak elegan di setiap ruang.
+            </p>
+
+            <div class="hero-stagger flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mt-9">
+              <a href="#katalog" class="btn-pti-primary w-full sm:w-auto">
+                <span>Explore Collection</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+              <button id="openQuizHeroBtn" type="button" class="btn-pti-outline w-full sm:w-auto">
+                <i data-lucide="compass" class="w-4 h-4 text-champagne"></i>
+                <span>Scent Finder Quiz</span>
+              </button>
+            </div>
+
+            <!-- Craft Metrics -->
+            <div class="hero-stagger grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0 mt-12 pt-8 border-t border-white/10">
+              <div>
+                <p class="font-serif text-2xl sm:text-3xl text-champagne font-semibold">30%</p>
+                <p class="text-xs text-mutedText mt-0.5">Extrait Oil</p>
+              </div>
+              <div>
+                <p class="font-serif text-2xl sm:text-3xl text-champagne font-semibold">12+ Jam</p>
+                <p class="text-xs text-mutedText mt-0.5">Ketahanan Aroma</p>
+              </div>
+              <div>
+                <p class="font-serif text-2xl sm:text-3xl text-champagne font-semibold">6 Varian</p>
+                <p class="text-xs text-mutedText mt-0.5">Signature Notes</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Signature Visual (PTI 06 Emerald Protocol) -->
+          <div class="lg:col-span-5 flex items-center justify-center relative">
+            <div class="relative w-72 sm:w-80 md:w-96 aspect-square flex items-center justify-center">
+              <div class="absolute -inset-4 rounded-full border border-champagne/20 animate-pulse-slow" aria-hidden="true"></div>
+              <div class="absolute inset-4 rounded-full bg-gradient-to-b from-champagne/20 via-emeraldCard/40 to-transparent blur-2xl" aria-hidden="true"></div>
+
+              <div class="floating-bottle relative z-10 w-64 sm:w-72 md:w-80 rounded-3xl overflow-hidden border border-champagne/40 shadow-luxury">
+                <img src="./assets/images/pti-06.jpg" alt="Botol Parfum Mewah PTI 06 Emerald Protocol Signature Edition" class="w-full h-auto object-cover" />
+              </div>
+
+              <div class="glass-panel border border-champagne/30 rounded-2xl px-4 py-3 absolute -bottom-3 left-2 sm:left-0 z-20 shadow-luxury">
+                <p class="text-[10px] uppercase tracking-[0.2em] text-champagne">Signature Edition</p>
+                <p class="font-serif text-base text-softWhite font-semibold">PTI 06 — Emerald Protocol</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- C. FEATURED COLLECTION -->
+    <section id="featured" class="py-20 sm:py-28 relative border-t border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 reveal">
+          <div>
+            <span class="pti-section-eyebrow">Curated Selection</span>
+            <h2 class="pti-section-title">Koleksi Unggulan PTI</h2>
+          </div>
+          <p class="text-mutedText text-sm sm:text-base max-w-md mt-4 md:mt-0">
+            Tiga mahakarya wewangian paling ikonik dengan karakter kuat dan ketahanan sepanjang hari.
+          </p>
+        </div>
+
+        <div id="featuredGrid" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
+      </div>
+    </section>
+
+    <!-- D. MULTI-FACETED PRODUCT CATALOG (HYBRID IA ORGANIZATION) -->
+    <section id="katalog" class="py-20 sm:py-28 bg-emeraldCard/35 border-y border-white/5 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+          <span class="pti-section-eyebrow">Multi-Faceted Taxonomy</span>
+          <h2 class="pti-section-title">Katalog Eksklusif</h2>
+          <p class="text-mutedText text-sm sm:text-base mt-3">
+            Saring koleksi berdasarkan <strong>Keluarga Aroma</strong> maupun <strong>Konteks Aktivitas</strong> untuk menemukan varian paling presisi.
+          </p>
+        </div>
+
+        <!-- Dynamic Wayfinding Breadcrumb Trail -->
+        <nav aria-label="Breadcrumb Katalog" class="mb-6 flex items-center flex-wrap gap-2 text-xs text-mutedText">
+          <a href="#beranda" class="hover:text-champagne transition-colors">Beranda</a>
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-champagne/60"></i>
+          <span class="text-softWhite font-medium">Katalog</span>
+          <span id="breadcrumbCategoryWrap" class="hidden items-center gap-2">
+            <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-champagne/60"></i>
+            <span id="breadcrumbCategoryLabel" class="text-champagne font-medium"></span>
+          </span>
+          <span id="breadcrumbOccasionWrap" class="hidden items-center gap-2">
+            <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-champagne/60"></i>
+            <span id="breadcrumbOccasionLabel" class="text-champagneLight font-medium"></span>
+          </span>
+        </nav>
+
+        <!-- Multi-Faceted Filter, Search & Sort Controls -->
+        <div class="glass-panel rounded-3xl p-5 sm:p-6 border border-champagne/20 mb-8 reveal space-y-5">
+          <!-- Facet 1: Aroma Family -->
+          <div>
+            <span class="text-[11px] uppercase tracking-[0.2em] text-champagne font-semibold block mb-2.5">
+              1. Klasifikasi Keluarga Aroma (Topic Facet)
+            </span>
+            <div id="categoryFilters" class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter Kategori Aroma">
+              <button type="button" data-category="All" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all">All Products</button>
+              <button type="button" data-category="Fresh" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all">Fresh</button>
+              <button type="button" data-category="Woody" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all">Woody</button>
+              <button type="button" data-category="Spicy" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all">Spicy</button>
+              <button type="button" data-category="Leather" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all">Leather</button>
+              <button type="button" data-category="Soft" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all">Soft</button>
+            </div>
+          </div>
+
+          <!-- Facet 2: Usage Context / Occasion + Search + Sort -->
+          <div class="pt-4 border-t border-white/10 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div>
+              <span class="text-[11px] uppercase tracking-[0.2em] text-champagne font-semibold block mb-2.5">
+                2. Konteks Pemakaian (Task-Oriented Facet)
+              </span>
+              <div id="occasionFilters" class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter Konteks Pemakaian">
+                <button type="button" data-occasion="All" class="occasion-btn active px-3.5 py-1.5 rounded-full text-xs font-medium transition-all">Semua Momen</button>
+                <button type="button" data-occasion="Deep Work" class="occasion-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition-all">Deep Work &amp; Office</button>
+                <button type="button" data-occasion="Formal & Evening" class="occasion-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition-all">Formal &amp; Evening</button>
+                <button type="button" data-occasion="Daily Casual" class="occasion-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition-all">Daily Casual</button>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <div class="relative flex-1 sm:w-60">
+                <i data-lucide="search" class="w-4 h-4 text-mutedText absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <input id="catalogSearchInput" type="search" placeholder="Cari varian atau notes..." aria-label="Cari produk di katalog" class="w-full bg-emeraldDeep/90 border border-white/15 focus:border-champagne rounded-full pl-10 pr-4 py-2.5 text-xs sm:text-sm text-softWhite placeholder-mutedText focus:outline-none transition-colors" />
+              </div>
+
+              <div class="relative">
+                <select id="sortSelect" aria-label="Urutkan Harga Produk" class="w-full sm:w-auto appearance-none bg-emeraldDeep/90 border border-white/15 focus:border-champagne rounded-full pl-4 pr-10 py-2.5 text-xs sm:text-sm text-softWhite focus:outline-none cursor-pointer transition-colors">
+                  <option value="default">Urutkan: Unggulan</option>
+                  <option value="price-asc">Harga: Terendah - Tertinggi</option>
+                  <option value="price-desc">Harga: Tertinggi - Terendah</option>
+                  <option value="name-asc">Nama: A - Z</option>
+                </select>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-champagne absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Result Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-mutedText mb-6">
+          <p id="catalogCountText">Menampilkan 6 dari 6 parfum</p>
+          <div class="flex items-center gap-4">
+            <span class="text-xs text-champagne/80 hidden sm:inline">Tip: Klik "Bandingkan" pada kartu untuk matriks perbandingan</span>
+            <button id="resetFilterBtn" type="button" class="hidden text-champagne hover:underline font-medium">Reset Semua Filter</button>
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+
+        <!-- Zero-Result Recovery State -->
+        <div id="emptyCatalogState" class="hidden text-center py-16 px-6 glass-panel rounded-3xl border border-champagne/25">
+          <i data-lucide="sparkles" class="w-10 h-10 text-champagne mx-auto mb-3 opacity-85"></i>
+          <h3 class="font-serif text-2xl text-softWhite">Kombinasi Aroma Tidak Ditemukan</h3>
+          <p class="text-mutedText text-sm mt-2 max-w-md mx-auto">
+            Tidak ada varian yang cocok dengan kombinasi filter saat ini. Gunakan fitur panduan atau tampilkan seluruh koleksi.
+          </p>
+          <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button id="emptyResetBtn" type="button" class="btn-pti-primary px-6 py-2.5 text-xs">
+              Tampilkan Semua Koleksi
+            </button>
+            <button id="emptyQuizBtn" type="button" class="btn-pti-outline px-6 py-2.5 text-xs">
+              Gunakan Scent Finder Quiz
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTROLLED VOCABULARY & OLFACTORY GLOSSARY (LABELING SYSTEM IA) -->
+    <section id="glosarium" class="py-20 sm:py-24 border-b border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <span class="pti-section-eyebrow">Controlled Vocabulary • Labeling System</span>
+          <h2 class="pti-section-title">Glosarium Struktur Aroma</h2>
+          <p class="text-mutedText text-sm sm:text-base mt-3">
+            Standarisasi istilah wewangian agar setiap pelanggan memahami karakter molekul sebelum memilih varian.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="pti-card p-6 reveal">
+            <span class="text-xs font-mono text-champagne">01 / CONCENTRATION</span>
+            <h3 class="font-serif text-2xl font-semibold text-softWhite mt-2">Extrait de Parfum</h3>
+            <p class="text-mutedText text-sm mt-2 leading-relaxed">
+              Tingkat konsentrasi minyak atsiri tertinggi (28%–34%), menghasilkan evolusi aroma yang dalam, halus, dan bertahan 10–15 jam.
+            </p>
+          </div>
+
+          <div class="pti-card p-6 reveal">
+            <span class="text-xs font-mono text-champagne">02 / HIERARCHY</span>
+            <h3 class="font-serif text-2xl font-semibold text-softWhite mt-2">Olfactory Pyramid</h3>
+            <p class="text-mutedText text-sm mt-2 leading-relaxed">
+              Struktur 3 lapisan penguapan: <em>Top Notes</em> (kesan 15 menit awal), <em>Middle Notes</em> (inti karakter), dan <em>Base Notes</em> (fondasi akhir).
+            </p>
+          </div>
+
+          <div class="pti-card p-6 reveal">
+            <span class="text-xs font-mono text-champagne">03 / DIFFUSION</span>
+            <h3 class="font-serif text-2xl font-semibold text-softWhite mt-2">Sillage &amp; Projection</h3>
+            <p class="text-mutedText text-sm mt-2 leading-relaxed">
+              <em>Projection</em> adalah radius pancaran aroma dari kulit, sedangkan <em>Sillage</em> adalah jejak wangi yang tertinggal saat Anda melangkah.
+            </p>
+          </div>
+
+          <div class="pti-card p-6 reveal">
+            <span class="text-xs font-mono text-champagne">04 / FINAL PHASE</span>
+            <h3 class="font-serif text-2xl font-semibold text-softWhite mt-2">Dry-Down</h3>
+            <p class="text-mutedText text-sm mt-2 leading-relaxed">
+              Fase akhir setelah parfum menyatu sempurna dengan suhu kulit selama berjam-jam, menonjolkan karakter kayu, amber, atau musk.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- E. BRAND STORY -->
+    <section id="tentang" class="py-20 sm:py-28 relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <div class="lg:col-span-5 reveal">
+            <div class="relative rounded-3xl overflow-hidden border border-champagne/25 bg-emeraldCard p-8 sm:p-10 shadow-luxury">
+              <div class="absolute top-0 right-0 w-40 h-40 bg-champagne/10 rounded-full blur-3xl pointer-events-none"></div>
+              <span class="font-serif text-6xl text-champagne/30 leading-none block">“</span>
+              <blockquote class="font-serif text-2xl sm:text-3xl text-softWhite leading-snug italic mt-2">
+                Sebagaimana baris kode yang bersih membangun sistem tanpa cela, setiap tetes parfum PTI diracik dengan struktur molekul yang presisi.
+              </blockquote>
+              <div class="mt-8 pt-6 border-t border-champagne/20 flex items-center justify-between">
+                <div>
+                  <p class="font-semibold text-sm text-champagne tracking-wider uppercase">PTI Atelier</p>
+                  <p class="text-xs text-mutedText mt-0.5">Filosofi &amp; Formulasi Aroma</p>
+                </div>
+                <span class="font-serif text-xl text-champagne border border-champagne/40 px-3 py-1 rounded-full">EST. 2026</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 reveal">
+            <span class="pti-section-eyebrow">The Philosophy</span>
+            <h2 class="pti-section-title">Seni Ketelitian di Balik Setiap Botol PTI</h2>
+
+            <div class="space-y-4 text-mutedText text-sm sm:text-base leading-relaxed mt-6">
+              <p>
+                <strong class="text-softWhite font-medium">Parfum Anak Teknologi Informasi (PTI)</strong> lahir dari keyakinan bahwa wewangian bukan sekadar pelengkap penampilan, melainkan identitas personal yang bekerja secara senyap namun berkesan mendalam—<em>More Than Just a Fragrance</em>.
+              </p>
+              <p>
+                Terinspirasi dari dunia teknologi informasi yang mengutamakan logika, presisi, ketenangan dalam tekanan, dan inovasi berkelanjutan, setiap varian PTI melewati proses maserasi matang untuk menghasilkan transisi <em>top, middle,</em> hingga <em>base notes</em> yang halus dan berkarakter.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8 pt-8 border-t border-white/10">
+              <div class="flex items-start gap-3">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-champagne shrink-0 mt-0.5"></i>
+                <div>
+                  <h3 class="text-sm font-semibold text-softWhite">Arsitektur 3-Layer Notes</h3>
+                  <p class="text-xs text-mutedText mt-1">Evolusi aroma bertahap dari semprotan pertama hingga 12 jam pemakaian.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-champagne shrink-0 mt-0.5"></i>
+                <div>
+                  <h3 class="text-sm font-semibold text-softWhite">Botol Kaca Tebal Anti-UV</h3>
+                  <p class="text-xs text-mutedText mt-1">Menjaga stabilitas esens parfum dari perubahan suhu dan cahaya.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- F. WHY CHOOSE PTI -->
+    <section class="py-20 bg-emeraldCard/30 border-t border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <span class="pti-section-eyebrow">Our Pillars</span>
+          <h2 class="pti-section-title">Mengapa Memilih PTI</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="pti-card p-7 reveal">
+            <div class="w-12 h-12 rounded-xl bg-champagne/10 border border-champagne/30 flex items-center justify-center text-champagne mb-5">
+              <i data-lucide="crown" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-softWhite">Premium Fragrance</h3>
+            <p class="text-mutedText text-sm mt-2 leading-relaxed">
+              Konsentrasi <em>Extrait de Parfum</em> tinggi dengan proyeksi aroma elegan yang tidak menyengat.
+            </p>
+          </div>
+
+          <div class="pti-card p-7 reveal">
+            <div class="w-12 h-12 rounded-xl bg-champagne/10 border border-champagne/30 flex items-center justify-center text-champagne mb-5">
+              <i data-lucide="fingerprint" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-softWhite">Unique Character</h3>
+            <p class="text-mutedText text-sm mt-2 leading-relaxed">
+              Racikan khusus bernuansa modern intelektual yang berbeda dari parfum pasaran pada umumnya.
+            </p>
+          </div>
+
+          <div class="pti-card p-7 reveal">
+            <div class="w-12 h-12 rounded-xl bg-champagne/10 border border-champagne/30 flex items-center justify-center text-champagne mb-5">
+              <i data-lucide="flask-conical" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-softWhite">Quality Ingredients</h3>
+            <p class="text-mutedText text-sm mt-2 leading-relaxed">
+              Menggunakan minyak atsiri pilihan berstandar IFRA yang aman dan nyaman di kulit maupun kain.
+            </p>
+          </div>
+
+          <div class="pti-card p-7 reveal">
+            <div class="w-12 h-12 rounded-xl bg-champagne/10 border border-champagne/30 flex items-center justify-center text-champagne mb-5">
+              <i data-lucide="gem" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-softWhite">Affordable Luxury</h3>
+            <p class="text-mutedText text-sm mt-2 leading-relaxed">
+              Kualitas rumah parfum internasional dengan harga yang tetap rasional untuk penggunaan harian.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- G. CUSTOMER REVIEWS -->
+    <section id="review" class="py-20 sm:py-28 border-t border-white/5">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12 reveal">
+          <span class="pti-section-eyebrow">Testimonials</span>
+          <h2 class="pti-section-title">Kesan Pengguna</h2>
+          <p class="text-xs text-mutedText mt-2">
+            *Contoh ulasan ilustrasi pengalaman aroma koleksi PTI.
+          </p>
+        </div>
+
+        <div class="relative glass-panel rounded-3xl p-8 sm:p-12 border border-champagne/25 reveal">
+          <div id="reviewSlide" class="text-center transition-opacity duration-300"></div>
+
+          <div class="flex items-center justify-center gap-4 mt-8">
+            <button id="prevReviewBtn" type="button" aria-label="Ulasan Sebelumnya" class="w-11 h-11 rounded-full border border-champagne/40 flex items-center justify-center text-champagne hover:bg-champagne hover:text-emeraldDeep transition-colors">
+              <i data-lucide="chevron-left" class="w-5 h-5"></i>
+            </button>
+            <div id="reviewDots" class="flex items-center gap-2"></div>
+            <button id="nextReviewBtn" type="button" aria-label="Ulasan Berikutnya" class="w-11 h-11 rounded-full border border-champagne/40 flex items-center justify-center text-champagne hover:bg-champagne hover:text-emeraldDeep transition-colors">
+              <i data-lucide="chevron-right" class="w-5 h-5"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE SITE MAP TREE & IA BLUEPRINT -->
+    <section id="sitemap-ia" class="py-20 bg-emeraldCard/40 border-t border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+          <span class="pti-section-eyebrow">Interactive Information Architecture Blueprint</span>
+          <h2 class="pti-section-title">Peta Situs &amp; Hierarki Sistem</h2>
+          <p class="text-mutedText text-sm mt-3">
+            Diagram pohon struktur navigasi interaktif. Klik simpul mana pun di bawah untuk menguji langsung komponen Arsitektur Informasi website ini.
+          </p>
+        </div>
+
+        <!-- Hierarchical Interactive Tree Diagram -->
+        <div class="glass-panel rounded-3xl p-6 sm:p-10 border border-champagne/25 mb-10 reveal">
+          <!-- Root Node -->
+          <div class="flex flex-col items-center">
+            <a href="#beranda" class="sitemap-node px-6 py-3 rounded-2xl bg-champagne text-emeraldDeep font-semibold text-sm tracking-wide shadow-goldGlow">
+              0.0 Home — PTI Parfum Portal
+            </a>
+            <div class="w-[2px] h-7 bg-champagne/40"></div>
+            <div class="w-3/4 max-w-3xl h-[2px] bg-champagne/40"></div>
+          </div>
+
+          <!-- Level 1 Branches -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-5">
+            <div class="flex flex-col items-center">
+              <div class="hidden sm:block w-[2px] h-4 bg-champagne/40 -mt-5 mb-2"></div>
+              <a href="#katalog" class="sitemap-node w-full p-4 rounded-2xl bg-emeraldDeep/90 border border-champagne/30 text-center">
+                <span class="text-[10px] font-mono text-champagne block">1.0 ORGANIZATION</span>
+                <span class="font-semibold text-softWhite text-sm mt-1 block">Multi-Faceted Catalog</span>
+                <span class="text-[11px] text-mutedText mt-1 block">Aroma Family × Occasion</span>
+              </a>
+            </div>
+
+            <div class="flex flex-col items-center">
+              <div class="hidden sm:block w-[2px] h-4 bg-champagne/40 -mt-5 mb-2"></div>
+              <button type="button" data-sitemap-trigger="quiz" class="sitemap-node w-full p-4 rounded-2xl bg-emeraldDeep/90 border border-champagne/30 text-center cursor-pointer">
+                <span class="text-[10px] font-mono text-champagne block">2.0 GUIDED NAVIGATION</span>
+                <span class="font-semibold text-softWhite text-sm mt-1 block">Scent Finder Quiz</span>
+                <span class="text-[11px] text-mutedText mt-1 block">Task-Based Recommendation</span>
+              </button>
+            </div>
+
+            <div class="flex flex-col items-center">
+              <div class="hidden sm:block w-[2px] h-4 bg-champagne/40 -mt-5 mb-2"></div>
+              <button type="button" data-sitemap-trigger="pyramid" class="sitemap-node w-full p-4 rounded-2xl bg-emeraldDeep/90 border border-champagne/30 text-center cursor-pointer">
+                <span class="text-[10px] font-mono text-champagne block">3.0 LABELING &amp; DETAIL</span>
+                <span class="font-semibold text-softWhite text-sm mt-1 block">Olfactory Pyramid Modal</span>
+                <span class="text-[11px] text-mutedText mt-1 block">Progressive Disclosure 3-Layer</span>
+              </button>
+            </div>
+
+            <div class="flex flex-col items-center">
+              <div class="hidden sm:block w-[2px] h-4 bg-champagne/40 -mt-5 mb-2"></div>
+              <button type="button" data-sitemap-trigger="cart" class="sitemap-node w-full p-4 rounded-2xl bg-emeraldDeep/90 border border-champagne/30 text-center cursor-pointer">
+                <span class="text-[10px] font-mono text-champagne block">4.0 UTILITY &amp; CONVERSION</span>
+                <span class="font-semibold text-softWhite text-sm mt-1 block">LocalStorage Cart &amp; WA</span>
+                <span class="text-[11px] text-mutedText mt-1 block">Address Form &amp; Direct Checkout</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- H. NEWSLETTER -->
+    <section class="py-20 bg-emeraldDeep border-t border-white/5">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+        <span class="pti-section-eyebrow">Private Circle</span>
+        <h2 class="pti-section-title">Dapatkan Akses Rilis Terbatas PTI</h2>
+        <p class="text-mutedText text-sm sm:text-base max-w-xl mx-auto mt-3">
+          Daftarkan email Anda untuk memperoleh informasi peluncuran varian baru dan catatan aroma eksklusif.
+        </p>
+
+        <form id="newsletterForm" novalidate class="mt-8 max-w-lg mx-auto">
+          <div class="flex flex-col sm:flex-row gap-3">
+            <label for="newsletterEmail" class="sr-only">Alamat Email</label>
+            <input id="newsletterEmail" type="email" required placeholder="nama@domain.com" class="pti-input flex-1" />
+            <button type="submit" class="btn-pti-primary shrink-0">
+              Subscribe
+            </button>
+          </div>
+          <p id="newsletterFeedback" role="status" aria-live="polite" class="text-xs mt-3 min-h-[18px] text-mutedText"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- I. FOOTER -->
+  <footer id="kontak" class="bg-[#040B08] border-t border-champagne/20 pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+        
+        <div>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full border border-champagne/60 bg-emeraldCard flex items-center justify-center">
+              <span class="font-serif text-lg font-bold text-champagne">PTI</span>
+            </div>
+            <span class="font-serif text-xl font-semibold tracking-wider text-softWhite">PARFUM PTI</span>
+          </div>
+          <p class="font-serif italic text-champagne mt-4 text-lg">“More Than Just a Fragrance.”</p>
+          <p class="text-mutedText text-sm mt-2 leading-relaxed">
+            Rumah parfum modern dengan standar estetika tinggi dan struktur informasi yang dirancang presisi.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="text-xs uppercase tracking-[0.22em] text-champagne font-semibold mb-4">Navigasi Utama</h3>
+          <ul class="space-y-2.5 text-sm text-mutedText">
+            <li><a href="#beranda" class="hover:text-champagne transition-colors">Beranda</a></li>
+            <li><a href="#featured" class="hover:text-champagne transition-colors">Koleksi Unggulan</a></li>
+            <li><a href="#katalog" class="hover:text-champagne transition-colors">Katalog Multi-Faset</a></li>
+            <li><a href="#glosarium" class="hover:text-champagne transition-colors">Glosarium Aroma</a></li>
+            <li><a href="#sitemap-ia" class="hover:text-champagne transition-colors">Peta Situs IA</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-xs uppercase tracking-[0.22em] text-champagne font-semibold mb-4">Kontak &amp; Pemesanan</h3>
+          <ul class="space-y-3 text-sm text-mutedText">
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="map-pin" class="w-4 h-4 text-champagne shrink-0 mt-1"></i>
+              <span>Jakarta Selatan, Indonesia</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="message-circle" class="w-4 h-4 text-champagne shrink-0"></i>
+              <a href="https://wa.me/62895340806586?text=Halo%20PTI%20Parfum%2C%20saya%20ingin%20bertanya%20seputar%20koleksi%20parfum%20PTI." target="_blank" rel="noopener noreferrer" class="hover:text-champagne transition-colors">WhatsApp Atelier (0895-3408-06586)</a>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="mail" class="w-4 h-4 text-champagne shrink-0"></i>
+              <a href="mailto:atelier@ptiparfum.id" class="hover:text-champagne transition-colors">atelier@ptiparfum.id</a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-xs uppercase tracking-[0.22em] text-champagne font-semibold mb-4">Sosial Media Resmi</h3>
+          <p class="text-sm text-mutedText mb-4">Terhubung langsung dengan Atelier PTI di Instagram, TikTok, dan WhatsApp.</p>
+          <div class="flex flex-col gap-2.5 text-xs">
+            <a href="https://www.instagram.com/arbiew_" target="_blank" rel="noopener noreferrer" aria-label="Instagram PTI Parfum @arbiew_" class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-emeraldCard/80 border border-white/10 text-softWhite hover:border-champagne hover:text-champagne transition-colors">
+              <i data-lucide="instagram" class="w-4 h-4 text-champagne"></i>
+              <span>Instagram • @arbiew_</span>
+            </a>
+            <a href="https://www.tiktok.com/@arbiedwi" target="_blank" rel="noopener noreferrer" aria-label="TikTok PTI Parfum @arbiedwi" class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-emeraldCard/80 border border-white/10 text-softWhite hover:border-champagne hover:text-champagne transition-colors">
+              <svg class="w-4 h-4 text-champagne fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+              <span>TikTok • @arbiedwi</span>
+            </a>
+            <a href="https://wa.me/62895340806586?text=Halo%20PTI%20Parfum%2C%20saya%20tertarik%20dengan%20koleksi%20parfum%20PTI." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp PTI Parfum" class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-emeraldCard/80 border border-white/10 text-softWhite hover:border-champagne hover:text-champagne transition-colors">
+              <i data-lucide="message-circle" class="w-4 h-4 text-champagne"></i>
+              <span>WhatsApp • 0895-3408-06586</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-mutedText">
+        <p>&copy; <span id="currentYear">2026</span> Parfum Anak Teknologi Informasi (PTI). All rights reserved.</p>
+        <p>Information Architecture Edition • Dark Emerald &amp; Champagne</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PRODUCT DETAIL MODAL (WITH INTERACTIVE OLFACTORY PYRAMID & SCENT BARS) -->
+  <div id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6">
+    <div id="modalBackdrop" class="fixed inset-0 bg-black/80 backdrop-blur-sm transition-opacity"></div>
+    <div class="modal-content relative z-10 w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl bg-emeraldCard border border-champagne/35 shadow-luxury p-6 sm:p-8">
+      <button id="closeModalBtn" type="button" aria-label="Tutup Detail Produk" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-emeraldDeep/90 border border-white/15 flex items-center justify-center text-softWhite hover:border-champagne hover:text-champagne transition-colors">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- SCENT FINDER QUIZ MODAL -->
+  <div id="quizModal" role="dialog" aria-modal="true" aria-labelledby="quizModalTitle" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6">
+    <div id="quizBackdrop" class="fixed inset-0 bg-black/80 backdrop-blur-sm"></div>
+    <div class="modal-content relative z-10 w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-emeraldCard border border-champagne/35 shadow-luxury p-6 sm:p-8">
+      <button id="closeQuizBtn" type="button" aria-label="Tutup Scent Finder" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-emeraldDeep/90 border border-white/15 flex items-center justify-center text-softWhite hover:border-champagne hover:text-champagne transition-colors">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div id="quizBody"></div>
+    </div>
+  </div>
+
+  <!-- SIDE-BY-SIDE COMPARISON MODAL -->
+  <div id="compareModal" role="dialog" aria-modal="true" aria-labelledby="compareModalTitle" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6">
+    <div id="compareBackdrop" class="fixed inset-0 bg-black/80 backdrop-blur-sm"></div>
+    <div class="modal-content relative z-10 w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl bg-emeraldCard border border-champagne/35 shadow-luxury p-6 sm:p-8">
+      <button id="closeCompareBtn" type="button" aria-label="Tutup Perbandingan" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-emeraldDeep/90 border border-white/15 flex items-center justify-center text-softWhite hover:border-champagne hover:text-champagne transition-colors">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div id="compareBody"></div>
+    </div>
+  </div>
+
+  <!-- SHOPPING CART DRAWER -->
+  <aside id="cartDrawer" role="dialog" aria-modal="true" aria-label="Keranjang Belanja" class="fixed inset-0 z-50 hidden">
+    <div id="cartBackdrop" class="fixed inset-0 bg-black/75 backdrop-blur-sm transition-opacity"></div>
+    <div id="cartPanel" class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-emeraldDeep border-l border-champagne/25 shadow-luxury flex flex-col transform translate-x-full transition-transform duration-300">
+      
+      <div class="px-6 py-5 border-b border-white/10 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="shopping-bag" class="w-5 h-5 text-champagne"></i>
+          <h2 class="font-serif text-2xl font-semibold text-softWhite">Keranjang Anda</h2>
+        </div>
+        <button id="cartCloseBtn" type="button" aria-label="Tutup Keranjang" class="p-2 rounded-full text-mutedText hover:text-softWhite hover:bg-emeraldCard transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+
+      <div id="cartFooter" class="p-6 border-t border-champagne/20 bg-emeraldCard/60 max-h-[55vh] overflow-y-auto">
+        <!-- Form Pengisian Data & Alamat Pengiriman -->
+        <div class="mb-4 pb-4 border-b border-white/10 space-y-2.5">
+          <p class="text-[11px] uppercase tracking-[0.18em] text-champagne font-semibold">Data &amp; Alamat Pengiriman</p>
+          <div>
+            <label for="checkoutName" class="sr-only">Nama Lengkap Penerima</label>
+            <input id="checkoutName" type="text" placeholder="Nama Lengkap Penerima *" class="w-full bg-emeraldDeep/90 border border-white/15 focus:border-champagne rounded-xl px-3.5 py-2 text-xs text-softWhite placeholder-mutedText focus:outline-none" />
+          </div>
+          <div>
+            <label for="checkoutPhone" class="sr-only">Nomor WhatsApp Penerima</label>
+            <input id="checkoutPhone" type="tel" placeholder="No. WhatsApp Aktif (cth: 0812xxxx) *" class="w-full bg-emeraldDeep/90 border border-white/15 focus:border-champagne rounded-xl px-3.5 py-2 text-xs text-softWhite placeholder-mutedText focus:outline-none" />
+          </div>
+          <div>
+            <label for="checkoutAddress" class="sr-only">Alamat Lengkap Pengiriman</label>
+            <textarea id="checkoutAddress" rows="2" placeholder="Alamat Lengkap (Jalan, No. Rumah, Kecamatan, Kota, Kode Pos) *" class="w-full bg-emeraldDeep/90 border border-white/15 focus:border-champagne rounded-xl px-3.5 py-2 text-xs text-softWhite placeholder-mutedText focus:outline-none resize-none"></textarea>
+          </div>
+          <div>
+            <label for="checkoutNote" class="sr-only">Catatan Tambahan</label>
+            <input id="checkoutNote" type="text" placeholder="Catatan opsional (mis. bungkus kado / patokan rumah)" class="w-full bg-emeraldDeep/90 border border-white/15 focus:border-champagne rounded-xl px-3.5 py-2 text-xs text-softWhite placeholder-mutedText focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="space-y-2 text-sm mb-4">
+          <div class="flex justify-between text-mutedText">
+            <span>Subtotal</span>
+            <span id="cartSubtotal" class="text-softWhite font-medium">Rp 0</span>
+          </div>
+          <div class="flex justify-between text-mutedText">
+            <span>Estimasi Pengiriman (Asuransi)</span>
+            <span class="text-champagne">Gratis</span>
+          </div>
+          <div class="flex justify-between text-base font-semibold pt-2.5 border-t border-white/10">
+            <span class="text-softWhite">Total Estimasi</span>
+            <span id="cartTotal" class="font-serif text-xl text-champagne">Rp 0</span>
+          </div>
+        </div>
+
+        <button id="checkoutDemoBtn" type="button" class="btn-pti-primary w-full">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>Pesan via WhatsApp</span>
+        </button>
+        <p class="text-[11px] text-mutedText text-center mt-2">
+          Rincian pesanan &amp; alamat pengiriman otomatis dikirim ke WhatsApp PTI.
+        </p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastContainer" aria-live="polite" class="fixed bottom-24 left-4 right-4 sm:left-auto sm:right-6 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- FLOATING PTI SCENT CONCIERGE CHATBOT -->
+  <div id="ptiChatbotWrapper" class="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+    <div id="ptiChatWindow" class="hidden mb-3 w-[calc(100vw-2rem)] sm:w-96 rounded-3xl bg-emeraldDeep border border-champagne/40 shadow-luxury overflow-hidden flex flex-col">
+      <!-- Chat Header -->
+      <div class="px-5 py-4 bg-emeraldCard border-b border-champagne/20 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-champagne/15 border border-champagne/50 flex items-center justify-center text-champagne">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="font-serif text-base font-semibold text-softWhite leading-none">PTI Scent Concierge</h3>
+            <span class="text-[11px] text-champagne flex items-center gap-1.5 mt-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              Asisten Aroma Virtual
+            </span>
+          </div>
+        </div>
+        <button id="closeChatBtn" type="button" aria-label="Tutup Chat" class="p-1.5 rounded-full text-mutedText hover:text-softWhite hover:bg-emeraldDeep/70 transition-colors">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Messages Area -->
+      <div id="chatMessages" class="p-4 h-72 overflow-y-auto space-y-3 text-xs sm:text-sm bg-emeraldDeep/95"></div>
+
+      <!-- Quick Prompt Chips -->
+      <div id="chatQuickPrompts" class="px-4 py-2 bg-emeraldCard/50 border-t border-white/5 flex items-center gap-1.5 overflow-x-auto">
+        <button type="button" data-chat-q="Apa saja varian parfum PTI?" class="shrink-0 px-2.5 py-1 rounded-full bg-emeraldDeep border border-champagne/30 text-[11px] text-champagneLight hover:border-champagne transition-colors">Daftar Varian</button>
+        <button type="button" data-chat-q="Rekomendasi parfum untuk kerja dan coding?" class="shrink-0 px-2.5 py-1 rounded-full bg-emeraldDeep border border-champagne/30 text-[11px] text-champagneLight hover:border-champagne transition-colors">Untuk Coding</button>
+        <button type="button" data-chat-q="Berapa lama ketahanan parfum PTI?" class="shrink-0 px-2.5 py-1 rounded-full bg-emeraldDeep border border-champagne/30 text-[11px] text-champagneLight hover:border-champagne transition-colors">Ketahanan</button>
+        <button type="button" data-chat-q="Bagaimana cara pesan dan kontak sosmed?" class="shrink-0 px-2.5 py-1 rounded-full bg-emeraldDeep border border-champagne/30 text-[11px] text-champagneLight hover:border-champagne transition-colors">Cara Order</button>
+      </div>
+
+      <!-- Chat Input -->
+      <form id="chatForm" class="p-3 bg-emeraldCard border-t border-white/10 flex items-center gap-2">
+        <label for="chatInput" class="sr-only">Tulis pertanyaan ke PTI</label>
+        <input id="chatInput" type="text" placeholder="Tanya seputar aroma, harga, notes..." class="flex-1 bg-emeraldDeep border border-white/15 focus:border-champagne rounded-full px-4 py-2 text-xs text-softWhite placeholder-mutedText focus:outline-none" />
+        <button type="submit" aria-label="Kirim Pesan" class="w-9 h-9 rounded-full bg-champagne text-emeraldDeep flex items-center justify-center hover:bg-champagneLight transition-colors shrink-0">
+          <i data-lucide="send" class="w-4 h-4"></i>
+        </button>
+      </form>
+    </div>
+
+    <!-- Floating Chat Launcher -->
+    <button id="toggleChatBtn" type="button" aria-label="Buka Asisten Chat PTI" class="px-4 py-3 rounded-full bg-champagne text-emeraldDeep font-semibold text-xs uppercase tracking-wider shadow-luxury hover:bg-champagneLight transition-all flex items-center gap-2">
+      <i data-lucide="message-square" class="w-4 h-4"></i>
+      <span>Tanya PTI</span>
+    </button>
+  </div>
+
+  <!-- BACK TO TOP BUTTON -->
+  <button id="backToTopBtn" type="button" aria-label="Kembali ke Atas" class="fixed bottom-6 left-6 z-40 w-11 h-11 rounded-full bg-emeraldCard/90 border border-champagne/40 text-champagne shadow-lg items-center justify-center hover:bg-champagne hover:text-emeraldDeep transition-all hidden">
+    <i data-lucide="arrow-up" class="w-5 h-5"></i>
+  </button>
+
+  <!-- SCRIPTS: products.js WAJIB dimuat sebelum app.js -->
+  <script src="./products.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
